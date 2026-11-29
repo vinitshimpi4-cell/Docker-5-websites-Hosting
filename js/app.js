@@ -1,0 +1,69 @@
+'use strict';
+const C=['#ef4444','#22c55e','#a855f7','#cbd5e1','#ec4899'],N=['Swiggy','Uber','SonyLIV','Apple TV','Netflix'],ID=['swiggy','uber','sonyliv','appletv','netflix'],P=[8081,8082,8083,8084,8085];
+const X=i=>155+i*196;
+const S=[
+{t:'AWS EC2 Instance',s:'One big shopping complex',p:'Think of one EC2 instance as a big shopping complex. Many shops can fit inside the same building.',x:'An EC2 instance (Amazon Linux) is a virtual server with CPU, RAM and one public IP. Ports let one IP serve many apps, so one instance can host many websites.',w:'The orange EC2 box appears; a packet pulses toward it.',c:[['ssh -i key.pem ec2-user@EC2-PUBLIC-IP','Log in to the instance from your computer.']]},
+{t:'Install Docker',s:'Build the shop-making machine',p:'Docker is the machinery that builds and runs shops inside the complex. We install and switch it on.',x:'yum installs the Docker engine, systemctl starts the daemon now and enable makes it start on every boot.',w:'The Docker Engine bar lights up in cyan.',c:[['sudo yum update -y','Update installed packages.'],['sudo yum install docker -y','Install Docker.'],['sudo systemctl start docker','Start the Docker service.'],['sudo systemctl enable docker','Auto-start Docker on reboot.'],['docker --version','Confirm Docker is installed.']]},
+{t:'Download NGINX',s:'Fetch the web-server blueprint',p:'NGINX is the staff member who shows each shop window to customers. We download its blueprint from the warehouse (Docker Hub).',x:'docker pull downloads the nginx image from Docker Hub, a public image registry. An image is a read-only template.',w:'A blueprint travels from Docker Hub into the engine.',c:[['docker pull nginx','Download the official NGINX image.'],['docker images','List images stored locally.']]},
+{t:'Create 5 Project Directories',s:'One folder per website',p:'Each shop gets its own room to keep its plans, so nothing gets mixed up.',x:'mkdir creates directories. Separate folders keep each build context isolated.',w:'Five coloured folders pop up.',c:[['mkdir websites','Create the main folder.'],['cd websites','Enter it.'],['mkdir swiggy uber sonyliv appletv netflix','Create five folders at once.']]},
+{t:'Create Website Code',s:'Write five index.html pages',p:'Every shop designs its own shop window: a web page.',x:'Each folder gets an index.html (HTML, CSS, JS). Use nano or vim; ready-made demos are in the websites/ folder of this project.',w:'Five NGINX website cards appear below.',c:[['nano swiggy/index.html','Create/edit the Swiggy page (repeat for each site).'],['ls -R','Check every folder has its index.html.']]},
+{t:'Create Dockerfiles',s:'Instructions to build a shop',p:'A Dockerfile is a short instruction sheet: start from NGINX, put my page in, open the door.',x:'FROM picks the base image. COPY places index.html in NGINX web root. EXPOSE 80 documents the container port.',w:'A Dockerfile tag attaches to each folder.',c:[['FROM nginx:latest','Start from the NGINX image.'],['COPY index.html /usr/share/nginx/html/index.html','Copy our page into the web root.'],['EXPOSE 80','The app listens on port 80.']]},
+{t:'Build 5 Docker Images',s:'Turn instructions into blueprints',p:'We follow each instruction sheet to produce a finished blueprint for each shop.',x:'docker build -t NAME PATH reads the Dockerfile in PATH and creates an image tagged NAME.',w:'Five blueprints slide down from the engine.',c:[['docker build -t swiggy ./swiggy','Build Swiggy image.'],['docker build -t uber ./uber','Build Uber image.'],['docker build -t sonyliv ./sonyliv','Build SonyLIV image.'],['docker build -t appletv ./appletv','Build Apple TV image.'],['docker build -t netflix ./netflix','Build Netflix image.'],['docker images','Verify five new images.']]},
+{t:'Run 5 Docker Containers',s:'Open five shops, five entrances',p:'A running shop is a container. Each has its own entrance number on the outside, but door 80 inside.',x:'-d runs detached, --name names it, -p HOST:CONTAINER maps EC2 port to container port 80. Host ports must be unique.',w:'Five containers start; NGINX staff move to each site.',c:[['docker run -d --name swiggy -p 8081:80 swiggy','Swiggy on 8081.'],['docker run -d --name uber -p 8082:80 uber','Uber on 8082.'],['docker run -d --name sonyliv -p 8083:80 sonyliv','SonyLIV on 8083.'],['docker run -d --name appletv -p 8084:80 appletv','Apple TV on 8084.'],['docker run -d --name netflix -p 8085:80 netflix','Netflix on 8085.']]},
+{t:'Configure Security Group',s:'The main security gate',p:'The guard only lets visitors through gates you open. Open gates 8081 to 8085.',x:'Add inbound TCP rules for ports 8081-8085 in the EC2 Security Group. Restrict Source to trusted IPs (e.g. My IP) where practical, avoid 0.0.0.0/0 for anything private. Blocked ports time out.',w:'The shield patrols five gates; a red cross shows a blocked port.',c:[['8081 Swiggy · 8082 Uber · 8083 SonyLIV','Inbound TCP rules (Console, Security Groups, Edit inbound rules).'],['8084 Apple TV · 8085 Netflix','Source: your trusted IP/32.']]},
+{t:'Access All Five Websites',s:'Customers visit every shop',p:'Customers type the building address plus an entrance number and land on the right shop.',x:'docker ps shows running containers. The browser connects to EC2-PUBLIC-IP:PORT, Docker forwards to container port 80, NGINX serves index.html.',w:'Five customers reach five sites at once; green checks appear.',c:[['docker ps','List running containers.'],['http://EC2-PUBLIC-IP:8081','Swiggy'],['http://EC2-PUBLIC-IP:8082','Uber'],['http://EC2-PUBLIC-IP:8083','SonyLIV'],['http://EC2-PUBLIC-IP:8084','Apple TV'],['http://EC2-PUBLIC-IP:8085','Netflix']]}];
+const TR=[['Docker service not running','Cannot connect to the Docker daemon','sudo systemctl start docker && systemctl status docker'],
+['Image build failure','docker build fails: no such file / COPY failed','cd websites; ls swiggy   # index.html + Dockerfile must exist\ndocker build -t swiggy ./swiggy'],
+['Container name already in use','Conflict. The container name "/swiggy" is already in use','docker rm -f swiggy   # then docker run again'],
+['Port already allocated','port is already allocated','docker ps   # find the user\nsudo ss -tlnp | grep 8081\ndocker rm -f OLD || use another host port'],
+['Container exited','docker ps shows nothing; docker ps -a shows Exited','docker logs swiggy\ndocker start swiggy'],
+['Website not loading','Browser shows blank/refused','docker ps; curl localhost:8081   # works? then it is the Security Group\ndocker logs swiggy'],
+['Security Group blocking traffic','Browser times out, curl localhost works','Add inbound TCP 8081-8085 in the EC2 Security Group (source: trusted IP).']];
+const LG=[['#38bdf8','Docker image = blueprint'],['#22d3ee','Docker container = running app'],['#f97316','Website request = customer'],['#a78bfa','Network packet = traffic'],['#14b8a6','NGINX = web server'],['#3b82f6','Shield = Security Group'],['#22c55e','✔ = successful deployment'],['#ef4444','✖ = failed / blocked port']];
+const $=id=>document.getElementById(id);let cur=0,timer=null,seen=new Set();
+const G=(s,b)=>`<g class="L" data-s="${s}">${b}</g>`;
+const mv=(p,d,b,i)=>`<g><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite"><mpath href="#${p}"/></animateMotion>${i}</g>`;
+const bp=c=>`<rect x="-12" y="-9" width="24" height="18" rx="3" fill="#0c4a6e" stroke="${c||'#38bdf8'}" stroke-width="2"/><path d="M-7-3h14M-7 2h9" stroke="${c||'#38bdf8'}"/>`;
+const T=(x,y,t,s=13,a='middle',f)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" ${f?`fill="${f}"`:''} font-weight="700">${t}</text>`;
+function build(){let d='<defs>',h='';
+ for(let i=0;i<5;i++)d+=`<path id="cu${i}" d="M${X(i)} 62V470"/><path id="dn${i}" d="M${X(i)} 125V290"/><path id="st${i}" d="M${X(i)} 375V470"/>`;
+ d+=`<path id="hub" d="M550 60V150"/><path id="sg" d="M40 85H1060"/><path id="sg2" d="M1060 85H40"/><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
+ h+=`<rect x="20" y="75" width="1060" height="535" rx="22" fill="#10234f33" stroke="#3b82f6" stroke-dasharray="6 5"/>${T(60,98,'AWS Cloud',12,'start','#60a5fa')}`;
+ h+=`<rect x="40" y="85" width="1020" height="515" rx="16" fill="#1c1209cc" stroke="#f97316" stroke-width="3"/>${T(1050,112,'EC2 · Amazon Linux · one public IP',13,'end','#fdba74')}`;
+ h+=G('1',mv('cu2',3,0,`<circle r="8" fill="#a78bfa"/>`).replace('V470','')+T(550,300,'ONE EC2 instance = ONE shopping complex',22,'middle','#fdba74')+T(550,330,'room for many shops (websites)',15,'middle','#94a3c8')); 
+ h+=G('2,3,4,5,6,7,8,9,10',`<rect x="60" y="120" width="980" height="95" rx="12" fill="#083344" stroke="#22d3ee" stroke-width="2"/>${T(105,145,'🐳 Docker Engine',15,'start','#67e8f9')}<circle cx="1015" cy="138" r="6" fill="#22c55e"/>`);
+ h+=G('3',`<g transform="translate(550,40)">${T(0,0,'☁ Docker Hub',14,'middle','#38bdf8')}</g>`+mv('hub',2.5,0,bp().replace('<rect','<rect transform="scale(1.5)"'))+T(550,185,'nginx image',13,'middle','#5eead4')+`<rect x="500" y="165" width="100" height="0" />`);
+ for(let i=0;i<5;i++){const x=X(i),c=C[i];
+  h+=G('4,5,6,7',`<path d="M${x-60} 290h45l8 -12h67v82h-120z" fill="${c}33" stroke="${c}" stroke-width="2.5"/>${T(x,330,ID[i]+'/',14)}`);
+  h+=G('5,6,7,8,9,10',`<g><rect x="${x-80}" y="470" width="160" height="115" rx="10" fill="#0b1633" stroke="${c}" stroke-width="2.5"/><rect x="${x-80}" y="470" width="160" height="22" rx="10" fill="${c}"/>${T(x,486,N[i]+' site',12,'middle','#0a1228')}<rect x="${x-60}" y="502" width="120" height="30" rx="5" fill="${c}55"/>${T(x,552,'NGINX :80',13,'middle','#5eead4')}${T(x,572,'EC2-PUBLIC-IP:'+P[i],11,'middle','#94a3c8')}</g>`);
+  h+=G('6,7',`<rect x="${x-52}" y="338" width="104" height="24" rx="5" fill="#0c4a6e" stroke="#38bdf8"/>${T(x,355,'Dockerfile',12)}`);
+  h+=G('7,8,9,10',`<g transform="translate(${x},165)">${bp(c)}</g>`);
+  h+=G('7',mv('dn'+i,2.5,i*.3,bp(c)));
+  h+=G('8,9,10',`<rect x="${x-80}" y="285" width="160" height="90" rx="12" fill="#06303d" stroke="#22d3ee" stroke-width="2.5"/>${T(x,308,'🐳 '+ID[i],14,'middle','#67e8f9')}${T(x,330,P[i]+' → 80',15,'middle','#fde68a')}${T(x,353,'container · running',11,'middle','#94a3c8')}<circle cx="${x+66}" cy="298" r="5" fill="#22c55e"/>`);
+  h+=G('8',mv('dn'+i,2.2,i*.35,`<rect x="-14" y="-10" width="28" height="20" rx="4" fill="#22d3ee"/>`)+mv('st'+i,2,i*.35+.5,`<circle r="9" fill="#14b8a6"/><text y="4" font-size="10" text-anchor="middle" font-weight="800">N</text>`));
+  h+=G('9',`<rect x="${x-34}" y="78" width="68" height="14" rx="3" fill="#22c55e"/>${T(x,66,'Gate '+P[i],12,'middle','#86efac')}`);
+  h+=G('10',`<circle cx="${x}" cy="40" r="14" fill="#f97316"/>${T(x,45,'👤',14)}`+mv('cu'+i,3,i*.25,`<circle r="6" fill="#f97316"/>`)+mv('cu'+i,3,i*.25+1.5,`<rect x="-5" y="-5" width="10" height="10" fill="#a78bfa"/>`)+`<circle cx="${x+62}" cy="565" r="13" fill="#22c55e"/><path d="M${x+55} 565l5 6 9-12" stroke="#fff" stroke-width="3" fill="none"/>${T(x,600,'SUCCESS',12,'middle','#4ade80')}`);}
+ h+=G('9',mv('sg',4,0,`<path d="M0-14 14-8v10c0 8-6 12-14 16-8-4-14-8-14-16V-8z" fill="#3b82f6" stroke="#bfdbfe" stroke-width="2"/>`)+`<g><circle cx="1030" cy="40" r="14" fill="#ef4444"/><path d="M1023 33l14 14M1037 33l-14 14" stroke="#fff" stroke-width="3"/>${T(1030,68,'8086 blocked',11,'middle','#fca5a5')}</g>`+T(550,250,'Security Group: inbound TCP 8081–8085',17,'middle','#93c5fd'));
+ $('svg').innerHTML=d+h;}
+function show(i,fromUser){cur=i;seen.add(i);const s=S[i];
+ document.querySelectorAll('#svg .L').forEach(g=>{const on=g.dataset.s.split(',').includes(String(i+1));g.style.opacity=on?1:0;g.style.visibility=on?'visible':'hidden'});
+ const sv=$('svg');if(sv.setCurrentTime)sv.setCurrentTime(0);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)sv.pauseAnimations();
+ $('c1').textContent=`${i+1}. ${s.t}`;$('c2').textContent=s.p;$('c3').textContent=s.x;$('c4').textContent=s.w;
+ $('cmds').innerHTML=s.c.map((c,k)=>`<div class="cm"><code>${c[0]}</code><button class="cp" data-k="${k}" aria-label="Copy command">📋 Copy</button><span>${c[1]}</span></div>`).join('');
+ document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const t=s.c[b.dataset.k][0];try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.textContent='✔ Copied';setTimeout(()=>b.textContent='📋 Copy',1200)});
+ document.querySelectorAll('#steps button').forEach((b,k)=>{b.classList.toggle('on',k==i);b.classList.toggle('done',seen.has(k)&&k!=i);b.setAttribute('aria-current',k==i?'step':'false')});
+ $('bar').style.width=((i+1)*10)+'%';$('status').textContent=`Step ${i+1} of 10 · ${seen.size===10?'✔ All steps completed!':seen.size+'/10 completed'}`;}
+const go=i=>show(Math.max(0,Math.min(9,i)));
+function play(on){clearInterval(timer);timer=null;$('play').textContent=on?'⏸ Pause':'▶ Auto-play';if(on)timer=setInterval(()=>{if(cur>=9){play(false);return}go(cur+1)},5000);}
+function init(){build();
+ $('steps').innerHTML=S.map((s,i)=>`<button data-i="${i}"><i>${i+1}</i><span>${s.t}<small>${s.s}</small></span></button>`).join('');
+ $('legend').innerHTML=LG.map(l=>`<li><span style="color:${l[0]}">●</span> ${l[1]}</li>`).join('');
+ $('trb').innerHTML=TR.map(t=>`<h4>${t[0]}</h4><p>Symptom: ${t[1]}</p><pre>${t[2]}</pre>`).join('');
+ $('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+ $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+ $('play').onclick=()=>play(!timer);$('reset').onclick=()=>{play(false);seen.clear();show(0)};
+ $('theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='light'?'dark':'light'};
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+ show(0);}
+init();

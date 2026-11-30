@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myntra | Fashion Destination</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #282c3f;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 85px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    box-shadow: 0 3px 15px #0000000c;
+}
+
+.logo {
+    font-size: 31px;
+    font-weight: 900;
+    color: #ff3f6c;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #282c3f;
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #282c3f;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    padding: 33px 0;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #ff3f6c;
+    transition: .3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover { color: #ff3f6c; }
+
+.search {
+    width: 27%;
+    height: 42px;
+    background: #f5f5f6;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    border-radius: 5px;
+}
+
+.search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    padding-left: 10px;
+    font-size: 12px;
+}
+
+.actions {
+    display: flex;
+    gap: 20px;
+    text-align: center;
+}
+
+.action {
+    font-size: 21px;
+    cursor: pointer;
+    transition: .3s;
+    position: relative;
+}
+
+.action:hover {
+    transform: translateY(-4px);
+    color: #ff3f6c;
+}
+
+.action small {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+.count {
+    position: absolute;
+    top: -8px;
+    right: -9px;
+    background: #ff3f6c;
+    color: white;
+    border-radius: 50%;
+    font-size: 9px;
+    padding: 3px 6px;
+}
+
+/* HERO */
+
+.hero {
+    height: 530px;
+    margin: 25px 3%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(100deg,#f7d9df,#f9e9e5);
+}
+
+.hero-image {
+    position: absolute;
+    right: 0;
+    width: 63%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    animation: zoom 9s ease-in-out infinite alternate;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,#f7d9df 0%,#f7d9df 30%,transparent 85%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-left: 8%;
+    max-width: 520px;
+    animation: slideUp 1s ease;
+}
+
+.hero-content span {
+    color: #ff3f6c;
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: 800;
+}
+
+.hero h1 {
+    font-size: clamp(45px,6vw,75px);
+    line-height: 1;
+    letter-spacing: -4px;
+    margin: 22px 0;
+    font-weight: 900;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.7;
+}
+
+.shop-btn {
+    margin-top: 30px;
+    padding: 16px 32px;
+    background: #282c3f;
+    border: none;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.shop-btn:hover {
+    background: #ff3f6c;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #ff3f6c40;
+}
+
+/* MARQUEE */
+
+.marquee {
+    background: #282c3f;
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 16px 0;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.marquee-track {
+    display: inline-block;
+    animation: marquee 22s linear infinite;
+}
+
+.marquee-track span {
+    padding: 0 45px;
+}
+
+/* SECTION */
+
+.section {
+    padding: 65px 6%;
+}
+
+.heading {
+    font-size: 28px;
+    letter-spacing: 3px;
+    font-weight: 900;
+    margin-bottom: 35px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    gap: 20px;
+}
+
+.category {
+    text-align: center;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.category img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: .5s;
+}
+
+.category:hover {
+    transform: translateY(-10px);
+}
+
+.category:hover img {
+    box-shadow: 0 15px 35px #00000025;
+    transform: scale(1.03);
+}
+
+.category h3 {
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.category p {
+    color: #ff3f6c;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* PRODUCTS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 24px;
+}
+
+.product {
+    position: relative;
+    background: white;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.product:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px #00000012;
+}
+
+.product-image {
+    height: 330px;
+    overflow: hidden;
+    position: relative;
+    background: #f5f5f5;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.product:hover img {
+    transform: scale(1.08);
+}
+
+.wishlist {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.wishlist.active {
+    color: #ff3f6c;
+    transform: scale(1.2);
+}
+
+.product-info {
+    padding: 16px 12px;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.product-info p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.price {
+    font-size: 14px;
+    font-weight: 900;
+    margin-top: 10px;
+}
+
+.price del {
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 400;
+    margin-left: 6px;
+}
+
+.add-btn {
+    margin-top: 13px;
+    width: 100%;
+    padding: 11px;
+    background: white;
+    border: 1px solid #ff3f6c;
+    color: #ff3f6c;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.add-btn:hover {
+    background: #ff3f6c;
+    color: white;
+}
+
+/* PROMO BANNER */
+
+.promo {
+    margin: 30px 6%;
+    min-height: 300px;
+    background: linear-gradient(110deg,#25263d,#57445d);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 7%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.promo h2 {
+    font-size: clamp(35px,5vw,60px);
+    max-width: 500px;
+    line-height: 1.1;
+}
+
+.promo p {
+    color: #ddd;
+    margin-top: 15px;
+}
+
+.promo-icon {
+    font-size: 140px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 70px;
+    background: #fafafa;
+    padding: 55px 7%;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer .logo {
+    margin-bottom: 15px;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 17px 25px;
+    background: #282c3f;
+    color: white;
+    border-radius: 6px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: .4s;
+    z-index: 200;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 10px; }
+    .categories { grid-template-columns: repeat(3,1fr); }
+    .product-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:650px) {
+    nav { height: 70px; padding: 0 4%; }
+    .nav-links { display: none; }
+    .logo { font-size: 25px; }
+    .search { width: 35%; }
+    .actions { gap: 10px; }
+    .action { font-size: 17px; }
+    .action small { font-size: 8px; }
+    .hero { height: 520px; }
+    .hero-image { width: 100%; opacity: .35; }
+    .hero-overlay {
+        background: linear-gradient(90deg,#f7d9dfee,#f7d9ddee);
+    }
+    .hero-content { padding: 0 7%; }
+    .categories { grid-template-columns: repeat(2,1fr); }
+    .category img { height: 190px; }
+    .product-grid { gap: 12px; }
+    .product-image { height: 230px; }
+    .section { padding: 40px 5%; }
+    .promo { margin: 20px 4%; padding: 35px 25px; }
+    .promo-icon { font-size: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">MYN<span>TRA</span></div>
+
+    <ul class="nav-links">
+        <li><a href="#men">MEN</a></li>
+        <li><a href="#women">WOMEN</a></li>
+        <li><a href="#kids">KIDS</a></li>
+        <li><a href="#beauty">BEAUTY</a></li>
+        <li><a href="#products">STUDIO</a></li>
+    </ul>
+
+    <div class="search">
+        🔍
+        <input id="searchInput" type="text"
+        placeholder="Search for products, brands and more..."
+        oninput="searchProducts()">
+    </div>
+
+    <div class="actions">
+        <div class="action" onclick="showMessage('Your profile')">
+            👤<small>Profile</small>
+        </div>
+
+        <div class="action" onclick="showWishlist()">
+            ♡<small>Wishlist</small>
+        </div>
+
+        <div class="action" onclick="showBag()">
+            🛍️
+            <span class="count" id="bagCount">0</span>
+            <small>Bag</small>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+    <img class="hero-image"
+    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600"
+    alt="Fashion models">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <span>THE NEW COLLECTION 2026</span>
+
+        <h1>STYLE IS<br>YOUR<br>IDENTITY.</h1>
+
+        <p>
+            Discover your next favourite look.
+            Explore premium fashion, new trends and
+            exclusive collections.
+        </p>
+
+        <button class="shop-btn"
+        onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            EXPLORE COLLECTION →
+        </button>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+    <div class="marquee-track">
+        <span>✦ FASHION THAT DEFINES YOU</span>
+        <span>✦ NEW SEASON NEW STYLE</span>
+        <span>✦ DISCOVER YOUR LOOK</span>
+        <span>✦ FASHION THAT DEFINES YOU</span>
+        <span>✦ NEW SEASON NEW STYLE</span>
+        <span>✦ DISCOVER YOUR LOOK</span>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+
+<section class="section reveal" id="men">
+    <h2 class="heading">EXPLORE CATEGORIES</h2>
+
+    <div class="categories">
+
+        <div class="category" onclick="filterCategory('Men')">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Men fashion">
+            <h3>MEN</h3>
+            <p>UP TO 50% OFF</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Women')">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600" alt="Women fashion">
+            <h3>WOMEN</h3>
+            <p>UP TO 60% OFF</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Kids')">
+            <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600" alt="Kids fashion">
+            <h3>KIDS</h3>
+            <p>UP TO 40% OFF</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Beauty')">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Beauty">
+            <h3>BEAUTY</h3>
+            <p>UP TO 30% OFF</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Men')">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600" alt="Streetwear">
+            <h3>STREETWEAR</h3>
+            <p>NEW ARRIVALS</p>
+        </div>
+
+        <div class="category" onclick="filterCategory('Women')">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600" alt="Accessories">
+            <h3>ACCESSORIES</h3>
+            <p>STARTING ₹299</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section reveal" id="products">
+    <h2 class="heading">TRENDING THIS WEEK</h2>
+    <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- PROMOTION -->
+
+<section class="promo reveal">
+    <div>
+        <h2>BE BOLD.<br>BE DIFFERENT.</h2>
+        <p>Fashion is not about brands. It's about your attitude.</p>
+        <button class="shop-btn"
+        onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            SHOP NOW →
+        </button>
+    </div>
+
+    <div class="promo-icon">👗</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="logo">MYN<span>TRA</span></div>
+    <p>Fashion is what you buy. Style is what you do with it.</p>
+    <p>© 2026 Myntra-inspired fashion website concept.</p>
+    <p>Independent frontend demo. Not affiliated with Myntra.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* PRODUCT DATABASE */
+
+const products = [
+{
+name:"Classic Casual Shirt",
+brand:"Roadster",
+price:799,
+old:1599,
+category:"Men",
+image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"
+},
+{
+name:"Premium Summer Dress",
+brand:"DressBerry",
+price:1299,
+old:2499,
+category:"Women",
+image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
+},
+{
+name:"Urban Streetwear",
+brand:"HRX",
+price:999,
+old:1999,
+category:"Men",
+image:"https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600"
+},
+{
+name:"Elegant Fashion Outfit",
+brand:"Mango",
+price:1599,
+old:2999,
+category:"Women",
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+},
+{
+name:"Designer Sneakers",
+brand:"Puma",
+price:1899,
+old:3499,
+category:"Men",
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+},
+{
+name:"Fashion Handbag",
+brand:"Accessorize",
+price:1199,
+old:2199,
+category:"Women",
+image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
+},
+{
+name:"Kids Casual Outfit",
+brand:"Mini Klub",
+price:699,
+old:1299,
+category:"Kids",
+image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"
+},
+{
+name:"Beauty Essentials",
+brand:"Glow Studio",
+price:499,
+old:999,
+category:"Beauty",
+image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+}
+];
+
+let bag = [];
+let wishlist = [];
+let activeCategory = "All";
+
+function renderProducts() {
+
+const grid = document.getElementById("productGrid");
+const search = document.getElementById("searchInput").value.toLowerCase();
+
+const filtered = products.filter(p => {
+    const categoryMatch = activeCategory === "All" || p.category === activeCategory;
+    const searchMatch = (p.name + p.brand + p.category).toLowerCase().includes(search);
+    return categoryMatch && searchMatch;
+});
+
+grid.innerHTML = filtered.length ? filtered.map(p => {
+    const i = products.indexOf(p);
+
+    return `
+    <div class="product">
+
+        <div class="product-image">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+
+            <button class="wishlist"
+            onclick="toggleWishlist(${i},this)">♡</button>
+        </div>
+
+        <div class="product-info">
+            <h3>${p.brand}</h3>
+            <p>${p.name}</p>
+
+            <div class="price">
+                ₹${p.price}
+                <del>₹${p.old}</del>
+            </div>
+
+            <button class="add-btn"
+            onclick="addToBag(${i})">
+                ADD TO BAG +
+            </button>
+        </div>
+
+    </div>
+    `;
+}).join("") : "<p>No products found. Try another search.</p>";
+
+}
+
+function addToBag(index) {
+    bag.push(products[index]);
+
+    document.getElementById("bagCount").textContent = bag.length;
+
+    showToast(products[index].name + " added to your bag!");
+}
+
+function toggleWishlist(index,button) {
+
+    if(wishlist.includes(index)) {
+        wishlist = wishlist.filter(i => i !== index);
+        button.classList.remove("active");
+        button.textContent = "♡";
+        showToast("Removed from wishlist");
+    } else {
+        wishlist.push(index);
+        button.classList.add("active");
+        button.textContent = "♥";
+        showToast("Added to wishlist ❤️");
+    }
+}
+
+function searchProducts() {
+    activeCategory = "All";
+    renderProducts();
+}
+
+function filterCategory(category) {
+    activeCategory = category;
+    renderProducts();
+
+    document.getElementById("products").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function showBag() {
+
+    if(bag.length === 0) {
+        showToast("Your shopping bag is empty!");
+        return;
+    }
+
+    let total = bag.reduce((sum,p) => sum + p.price,0);
+
+    let details = bag.map(p => p.name + " - ₹" + p.price).join("\n");
+
+    alert("YOUR SHOPPING BAG\n\n" + details +
+    "\n\nTotal: ₹" + total);
+}
+
+function showWishlist() {
+
+    if(wishlist.length === 0) {
+        showToast("Your wishlist is empty!");
+        return;
+    }
+
+    alert("YOUR WISHLIST\n\n" +
+    wishlist.map(i => products[i].name).join("\n"));
+}
+
+function showMessage(message) {
+    showToast(message + " section selected");
+}
+
+let toastTimeout;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = "✓ " + message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimeout);
+
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+    },2500);
+}
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+
+    });
+
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+renderProducts();
+
+</script>
+
+</body>
+</html>

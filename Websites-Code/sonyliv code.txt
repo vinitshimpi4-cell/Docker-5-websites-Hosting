@@ -1,0 +1,1057 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONYLIV | Entertainment Unlimited</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #080810;
+    color: white;
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 78px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,8,16,.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    background: linear-gradient(90deg,#ffcc00,#ff8b00);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-actions button {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.subscribe {
+    background: linear-gradient(90deg,#7542ff,#b32cff) !important;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-size: 12px !important;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.subscribe:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #8b35ff88;
+}
+
+/* HERO */
+
+.hero {
+    height: 720px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 78px;
+    background: #111020;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    animation: cinematicZoom 12s ease-in-out infinite alternate;
+    transition: opacity .5s;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,#080810 0%,#080810dd 30%,#08081022 100%),
+        linear-gradient(0deg,#080810 0%,transparent 50%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-left: 8%;
+    max-width: 650px;
+    animation: slideUp 1s ease;
+}
+
+.hero-label {
+    color: #bb85ff;
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: 800;
+}
+
+.hero h1 {
+    font-size: clamp(48px,7vw,90px);
+    font-weight: 900;
+    line-height: .98;
+    letter-spacing: -4px;
+    margin: 25px 0;
+    text-transform: uppercase;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 490px;
+}
+
+.hero-meta {
+    color: #aaa;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn {
+    padding: 16px 26px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 800;
+    border: none;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg,#773cff,#ad36ff);
+    color: white;
+}
+
+.btn-secondary {
+    background: #ffffff20;
+    color: white;
+    border: 1px solid #ffffff50;
+    backdrop-filter: blur(10px);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #8a3cff66;
+}
+
+.hero-dots {
+    display: flex;
+    gap: 10px;
+    margin-top: 50px;
+}
+
+.dot {
+    width: 30px;
+    height: 4px;
+    background: #777;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.dot.active {
+    width: 65px;
+    background: #bb8aff;
+}
+
+/* MAIN CONTENT */
+
+main {
+    padding: 0 6%;
+}
+
+.section {
+    padding: 50px 0;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 27px;
+}
+
+.section-title h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.section-title a {
+    text-decoration: none;
+    color: #b78aff;
+    font-size: 12px;
+}
+
+/* CAROUSEL */
+
+.carousel-wrapper {
+    position: relative;
+}
+
+.carousel {
+    display: flex;
+    gap: 17px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 8px 3px 20px;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.card {
+    min-width: 205px;
+    width: 205px;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #171727;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.035);
+    box-shadow: 0 15px 40px #7b35ff35;
+}
+
+.card img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+    transition: .5s;
+}
+
+.card:hover img {
+    transform: scale(1.08);
+}
+
+.card-info {
+    padding: 13px;
+}
+
+.card-info h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.card-info p {
+    font-size: 11px;
+    color: #999;
+}
+
+.premium-tag {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    padding: 6px 10px;
+    background: linear-gradient(90deg,#ffc400,#ff8c00);
+    color: #151515;
+    font-size: 9px;
+    font-weight: 900;
+    border-radius: 3px;
+}
+
+/* CAROUSEL BUTTONS */
+
+.arrow {
+    position: absolute;
+    top: 40%;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    background: #ffffff25;
+    border: 1px solid #ffffff40;
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    font-size: 20px;
+}
+
+.arrow:hover {
+    background: #853cff;
+}
+
+.left { left: -18px; }
+.right { right: -18px; }
+
+/* LANGUAGE */
+
+.languages {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap: 15px;
+}
+
+.language {
+    padding: 25px 8px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .4s;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.language:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #ffffff20;
+}
+
+.language:nth-child(1) { background: #087e86; }
+.language:nth-child(2) { background: #c43b35; }
+.language:nth-child(3) { background: #9b287f; }
+.language:nth-child(4) { background: #b95b19; }
+.language:nth-child(5) { background: #5737ad; }
+.language:nth-child(6) { background: #225fba; }
+.language:nth-child(7) { background: #7a8e22; }
+
+/* SPORTS BANNER */
+
+.sports {
+    min-height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 45px 7%;
+    background:
+        linear-gradient(90deg,#131a38,#15102599),
+        url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1600') center/cover;
+    border: 1px solid #ffffff18;
+}
+
+.sports h2 {
+    font-size: clamp(35px,5vw,55px);
+    font-weight: 900;
+}
+
+.sports p {
+    margin-top: 15px;
+    color: #ccc;
+}
+
+.sports-icon {
+    font-size: 115px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* PROMO */
+
+.promo {
+    margin: 50px 0;
+    border-radius: 15px;
+    background: linear-gradient(110deg,#35136b,#9d28c9);
+    padding: 55px;
+    overflow: hidden;
+    position: relative;
+}
+
+.promo h2 {
+    font-size: clamp(30px,4vw,48px);
+}
+
+.promo p {
+    color: #ddd;
+    margin-top: 15px;
+}
+
+.promo button {
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 50px 6%;
+    border-top: 1px solid #ffffff15;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer .logo {
+    margin-bottom: 12px;
+}
+
+/* SEARCH */
+
+.search-panel {
+    position: fixed;
+    top: 78px;
+    right: 5%;
+    width: 320px;
+    background: #171725;
+    padding: 20px;
+    z-index: 150;
+    border: 1px solid #ffffff22;
+    border-radius: 12px;
+    display: none;
+    box-shadow: 0 20px 60px #000;
+}
+
+.search-panel.show {
+    display: block;
+}
+
+.search-panel input {
+    width: 100%;
+    padding: 13px;
+    background: #252538;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 6px;
+    outline: none;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #7136c9;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: .4s;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ANIMATIONS */
+
+@keyframes cinematicZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(45px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 10px; }
+    .languages { grid-template-columns: repeat(4,1fr); }
+}
+
+@media(max-width:650px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    .logo { font-size: 22px; }
+    .subscribe { padding: 10px 13px; }
+    .hero { height: 650px; }
+    .hero-content { padding: 0 7%; }
+    .hero h1 { letter-spacing: -2px; }
+    .hero-overlay {
+        background: linear-gradient(90deg,#080810ee,#08081088),
+                    linear-gradient(0deg,#080810,transparent);
+    }
+    .card { min-width: 155px; width: 155px; }
+    .card img { height: 230px; }
+    .languages { grid-template-columns: repeat(2,1fr); }
+    .sports { padding: 30px; }
+    .sports-icon { font-size: 65px; }
+    .promo { padding: 30px; }
+    main { padding: 0 4%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">SONY<span>liv</span></div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shows">TV Shows</a></li>
+        <li><a href="#originals">Originals</a></li>
+        <li><a href="#sports">Sports</a></li>
+        <li><a href="#movies">Movies</a></li>
+    </ul>
+
+    <div class="nav-actions">
+        <button onclick="toggleSearch()">⌕</button>
+        <button onclick="showToast('Profile selected')">♙</button>
+        <button class="subscribe" onclick="showToast('Explore subscription plans')">
+            SUBSCRIBE
+        </button>
+    </div>
+</nav>
+
+<!-- SEARCH -->
+
+<div class="search-panel" id="searchPanel">
+    <input type="text" id="searchInput"
+    placeholder="Search movies and shows..."
+    oninput="searchContent()">
+    <div id="searchResults"></div>
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <img id="heroImage" class="hero-image"
+    src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=2000"
+    alt="Cinematic background">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-label" id="heroLabel">
+            SONY LIV ORIGINALS
+        </div>
+
+        <h1 id="heroTitle">ROCKET<br>BOYS</h1>
+
+        <p id="heroDescription">
+            A remarkable journey of vision, ambition and science.
+            Discover stories that inspire generations.
+        </p>
+
+        <div class="hero-meta" id="heroMeta">
+            ⭐ 8.9 IMDb &nbsp; | &nbsp; Drama &nbsp; | &nbsp; Hindi
+        </div>
+
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="playNow()">
+                ▶ PLAY NOW
+            </button>
+
+            <button class="btn btn-secondary" onclick="addToList()">
+                + MY LIST
+            </button>
+        </div>
+
+        <div class="hero-dots">
+            <button class="dot active" onclick="changeSlide(0)"></button>
+            <button class="dot" onclick="changeSlide(1)"></button>
+            <button class="dot" onclick="changeSlide(2)"></button>
+        </div>
+
+    </div>
+</section>
+
+<main>
+
+<!-- HOT PICKS -->
+
+<section class="section reveal" id="shows">
+
+    <div class="section-title">
+        <h2>🔥 Today's Hot Picks</h2>
+        <a href="#originals">VIEW ALL →</a>
+    </div>
+
+    <div class="carousel-wrapper">
+        <button class="arrow left" onclick="scrollCarousel('hot',-1)">‹</button>
+        <div class="carousel" id="hot">
+
+            <div class="card" onclick="selectContent('Scam 1992')">
+                <span class="premium-tag">PREMIUM</span>
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600" alt="Scam 1992">
+                <div class="card-info">
+                    <h3>Scam 1992</h3>
+                    <p>Drama • Thriller</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Rocket Boys')">
+                <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600" alt="Rocket Boys">
+                <div class="card-info">
+                    <h3>Rocket Boys</h3>
+                    <p>Biography • Drama</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Gullak')">
+                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600" alt="Gullak">
+                <div class="card-info">
+                    <h3>Gullak</h3>
+                    <p>Family • Comedy</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Maharani')">
+                <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600" alt="Maharani">
+                <div class="card-info">
+                    <h3>Maharani</h3>
+                    <p>Political • Drama</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Undekhi')">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600" alt="Undekhi">
+                <div class="card-info">
+                    <h3>Undekhi</h3>
+                    <p>Crime • Thriller</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Web Originals')">
+                <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600" alt="Web originals">
+                <div class="card-info">
+                    <h3>Web Originals</h3>
+                    <p>Exclusive • Series</p>
+                </div>
+            </div>
+
+        </div>
+        <button class="arrow right" onclick="scrollCarousel('hot',1)">›</button>
+    </div>
+
+</section>
+
+<!-- ORIGINALS -->
+
+<section class="section reveal" id="originals">
+
+    <div class="section-title">
+        <h2>✨ LIV Originals</h2>
+        <a href="#movies">EXPLORE ALL →</a>
+    </div>
+
+    <div class="carousel-wrapper">
+
+        <button class="arrow left" onclick="scrollCarousel('originalsCarousel',-1)">‹</button>
+
+        <div class="carousel" id="originalsCarousel">
+
+            <div class="card" onclick="selectContent('Rocket Boys')">
+                <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600" alt="Rocket Boys">
+                <div class="card-info">
+                    <h3>Rocket Boys</h3>
+                    <p>Science • Drama</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Scam')">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="Scam">
+                <div class="card-info">
+                    <h3>Scam</h3>
+                    <p>Finance • Thriller</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Gullak')">
+                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600" alt="Gullak">
+                <div class="card-info">
+                    <h3>Gullak</h3>
+                    <p>Family • Comedy</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Maharani')">
+                <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600" alt="Maharani">
+                <div class="card-info">
+                    <h3>Maharani</h3>
+                    <p>Political • Drama</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Undekhi')">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600" alt="Undekhi">
+                <div class="card-info">
+                    <h3>Undekhi</h3>
+                    <p>Crime • Thriller</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="arrow right" onclick="scrollCarousel('originalsCarousel',1)">›</button>
+
+    </div>
+
+</section>
+
+<!-- LANGUAGE -->
+
+<section class="section reveal">
+
+    <div class="section-title">
+        <h2>🌍 Watch In Your Language</h2>
+    </div>
+
+    <div class="languages">
+        <div class="language" onclick="showToast('Tamil content selected')">தமிழ்<br>TAMIL</div>
+        <div class="language" onclick="showToast('Telugu content selected')">తెలుగు<br>TELUGU</div>
+        <div class="language" onclick="showToast('Malayalam content selected')">മലയാളം<br>MALAYALAM</div>
+        <div class="language" onclick="showToast('Marathi content selected')">मराठी<br>MARATHI</div>
+        <div class="language" onclick="showToast('Hindi content selected')">हिन्दी<br>HINDI</div>
+        <div class="language" onclick="showToast('English content selected')">ENGLISH</div>
+        <div class="language" onclick="showToast('Kannada content selected')">ಕನ್ನಡ<br>KANNADA</div>
+    </div>
+
+</section>
+
+<!-- MOVIES -->
+
+<section class="section reveal" id="movies">
+
+    <div class="section-title">
+        <h2>🎬 Blockbuster Movies</h2>
+        <a href="#home">VIEW ALL →</a>
+    </div>
+
+    <div class="carousel-wrapper">
+
+        <button class="arrow left" onclick="scrollCarousel('movieCarousel',-1)">‹</button>
+
+        <div class="carousel" id="movieCarousel">
+
+            <div class="card" onclick="selectContent('Action Collection')">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600" alt="Action">
+                <div class="card-info">
+                    <h3>Action Collection</h3>
+                    <p>Action • Adventure</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Adventure')">
+                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600" alt="Adventure">
+                <div class="card-info">
+                    <h3>Adventure</h3>
+                    <p>Adventure • Drama</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Mystery')">
+                <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600" alt="Mystery">
+                <div class="card-info">
+                    <h3>Mystery Nights</h3>
+                    <p>Mystery • Thriller</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Nature Stories')">
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600" alt="Nature">
+                <div class="card-info">
+                    <h3>Nature Stories</h3>
+                    <p>Documentary</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectContent('Cinema Collection')">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Cinema">
+                <div class="card-info">
+                    <h3>Cinema Collection</h3>
+                    <p>Entertainment</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="arrow right" onclick="scrollCarousel('movieCarousel',1)">›</button>
+
+    </div>
+
+</section>
+
+<!-- SPORTS -->
+
+<section class="section reveal" id="sports">
+
+    <div class="sports">
+        <div>
+            <h2>LIVE THE<br>SPORTS ACTION.</h2>
+            <p>Feel every moment. Experience every victory.</p>
+
+            <button class="btn btn-primary" onclick="showToast('Sports section selected')">
+                EXPLORE SPORTS →
+            </button>
+        </div>
+
+        <div class="sports-icon">🏆</div>
+    </div>
+
+</section>
+
+<!-- PREMIUM -->
+
+<section class="promo reveal">
+
+    <h2>Entertainment Without Limits.</h2>
+
+    <p>Discover stories, originals, movies and live action in one place.</p>
+
+    <button class="btn btn-primary" onclick="showToast('Premium plans selected')">
+        EXPLORE PREMIUM →
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+    <div class="logo">SONY<span>liv</span></div>
+    <p>We LIV to Entertain.</p>
+    <p>© 2026 Sony LIV-inspired website concept.</p>
+    <p>Independent frontend demo. Not affiliated with Sony Pictures Networks India.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* HERO SLIDES */
+
+const slides = [
+{
+title:"ROCKET<br>BOYS",
+label:"SONY LIV ORIGINALS",
+description:"A remarkable journey of vision, ambition and science. Discover stories that inspire generations.",
+meta:"⭐ 8.9 IMDb | Drama | Hindi",
+image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=2000"
+},
+{
+title:"THE<br>UNKNOWN",
+label:"EXCLUSIVE SERIES",
+description:"Enter a mysterious world where every secret has a story and every moment changes everything.",
+meta:"⭐ 8.5 IMDb | Thriller | Hindi",
+image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=2000"
+},
+{
+title:"BEYOND<br>THE LIMIT",
+label:"LIV ORIGINAL",
+description:"An extraordinary adventure through breathtaking worlds and unforgettable experiences.",
+meta:"⭐ 9.0 IMDb | Adventure | Hindi",
+image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=2000"
+}
+];
+
+let currentSlide = 0;
+
+function changeSlide(index) {
+
+currentSlide = index;
+
+const s = slides[index];
+
+const image = document.getElementById("heroImage");
+
+image.style.opacity = 0;
+
+setTimeout(() => {
+    image.src = s.image;
+    image.style.opacity = 1;
+},300);
+
+document.getElementById("heroTitle").innerHTML = s.title;
+document.getElementById("heroLabel").textContent = s.label;
+document.getElementById("heroDescription").textContent = s.description;
+document.getElementById("heroMeta").textContent = s.meta;
+
+document.querySelectorAll(".dot").forEach((dot,i) => {
+    dot.classList.toggle("active",i === index);
+});
+
+}
+
+setInterval(() => {
+    changeSlide((currentSlide + 1) % slides.length);
+},7000);
+
+/* CAROUSEL */
+
+function scrollCarousel(id,direction) {
+
+const carousel = document.getElementById(id);
+
+carousel.scrollBy({
+    left: direction * 500,
+    behavior:"smooth"
+});
+
+}
+
+/* SEARCH */
+
+function toggleSearch() {
+    document.getElementById("searchPanel").classList.toggle("show");
+    document.getElementById("searchInput").focus();
+}
+
+const contentNames = [
+    "Rocket Boys",
+    "Scam 1992",
+    "Gullak",
+    "Maharani",
+    "Undekhi",
+    "Action Collection",
+    "Adventure",
+    "Mystery Nights",
+    "Cinema Collection"
+];
+
+function searchContent() {
+
+const query = document.getElementById("searchInput").value.toLowerCase();
+
+const results = contentNames.filter(name =>
+    name.toLowerCase().includes(query)
+);
+
+document.getElementById("searchResults").innerHTML =
+    query ? results.map(name =>
+        `<p onclick="selectContent('${name}')" style="padding:12px 0;cursor:pointer;border-bottom:1px solid #444;">${name}</p>`
+    ).join("") || "<p style='padding:12px'>No results found</p>" : "";
+
+}
+
+/* INTERACTIONS */
+
+function playNow() {
+    showToast("Demo player: Select a title to explore!");
+}
+
+function addToList() {
+    showToast("Added to My List!");
+}
+
+function selectContent(name) {
+    showToast(name + " selected!");
+    document.getElementById("searchPanel").classList.remove("show");
+}
+
+let toastTimeout;
+
+function showToast(message) {
+
+const toast = document.getElementById("toast");
+
+toast.textContent = "✓ " + message;
+toast.classList.add("show");
+
+clearTimeout(toastTimeout);
+
+toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+},2500);
+
+}
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+    if(entry.isIntersecting) {
+        entry.target.classList.add("visible");
+    }
+
+});
+
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

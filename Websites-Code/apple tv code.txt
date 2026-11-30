@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple TV+ | Stories That Stay With You</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #080808;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    z-index: 100;
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    font-weight: 400;
+    color: #aaa;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav ul a:hover { color: white; }
+
+.subscribe {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 25px;
+    color: black;
+    background: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.subscribe:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ffffff55;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 120px 9% 80px;
+    background:
+    linear-gradient(90deg, #050505 0%, rgba(0,0,0,.8) 35%, transparent 100%),
+    linear-gradient(0deg, #080808 0%, transparent 45%),
+    url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2200&q=90');
+    background-position: center;
+    background-size: cover;
+    transition: background-image .6s ease;
+}
+
+.hero-content {
+    max-width: 620px;
+    animation: fadeUp 1.2s ease both;
+}
+
+.tag {
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 8vw, 100px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -6px;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #ccc;
+    max-width: 480px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 16px 29px;
+    border-radius: 8px;
+    border: 1px solid white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: white;
+    color: black;
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,.1);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px #ffffff30;
+}
+
+.hero-dots {
+    display: flex;
+    gap: 9px;
+    margin-top: 60px;
+}
+
+.dot {
+    width: 25px;
+    height: 4px;
+    background: #555;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.dot.active {
+    width: 55px;
+    background: white;
+}
+
+/* SECTION */
+.section {
+    padding: 55px 8%;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.section-header h2 {
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+.section-header a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* MOVIE CARDS */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.movie {
+    position: relative;
+    height: 340px;
+    border-radius: 13px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .5s;
+    background: #181818;
+}
+
+.movie img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .7s;
+}
+
+.movie:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 50px #000;
+}
+
+.movie:hover img { transform: scale(1.12); }
+
+.movie::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #000 0%, transparent 65%);
+}
+
+.movie-info {
+    position: absolute;
+    z-index: 2;
+    bottom: 22px;
+    left: 20px;
+}
+
+.movie-info h3 { font-size: 20px; }
+.movie-info span {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* BANNER */
+.banner {
+    margin: 70px 8%;
+    min-height: 390px;
+    border-radius: 20px;
+    padding: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+    linear-gradient(90deg, #080808 0%, #080808bb 45%, transparent),
+    url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.banner h2 {
+    font-size: clamp(35px, 5vw, 60px);
+    max-width: 550px;
+    margin-bottom: 20px;
+}
+
+.banner p {
+    color: #bbb;
+    max-width: 430px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid #222;
+    padding: 45px 8%;
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+    text-align: center;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .movie-grid { grid-template-columns: repeat(2, 1fr); }
+    nav ul { display: none; }
+}
+
+@media(max-width: 550px) {
+    .hero { padding-left: 7%; }
+    .hero h1 { letter-spacing: -3px; }
+    .movie-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .movie { height: 240px; }
+    .banner { padding: 30px; margin: 40px 5%; }
+    .section { padding: 40px 5%; }
+    .subscribe { padding: 9px 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo"> <span>tv+</span></div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#originals">Originals</a></li>
+        <li><a href="#movies">Movies</a></li>
+        <li><a href="#series">Series</a></li>
+    </ul>
+
+    <button class="subscribe" onclick="subscribeNow()">Subscribe</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag" id="heroTag">Apple Original Film</div>
+        <h1 id="heroTitle">THE<br>JOURNEY</h1>
+        <p id="heroDescription">
+            Every story begins somewhere. Discover extraordinary
+            worlds, unforgettable characters and cinematic experiences.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="watchNow()">▶ Watch Now</button>
+            <button class="btn btn-secondary" onclick="moreInfo()">More Details</button>
+        </div>
+
+        <div class="hero-dots">
+            <button class="dot active" onclick="changeSlide(0)"></button>
+            <button class="dot" onclick="changeSlide(1)"></button>
+            <button class="dot" onclick="changeSlide(2)"></button>
+        </div>
+    </div>
+</section>
+
+<!-- ORIGINALS -->
+<section class="section reveal" id="originals">
+    <div class="section-header">
+        <h2> Original Stories</h2>
+        <a href="#movies">Explore Originals →</a>
+    </div>
+
+    <div class="movie-grid">
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=700" alt="Cinema">
+            <div class="movie-info">
+                <span>APPLE ORIGINAL</span>
+                <h3>Beyond Reality</h3>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Nature">
+            <div class="movie-info">
+                <span>ADVENTURE</span>
+                <h3>Wild Horizons</h3>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="Night sky">
+            <div class="movie-info">
+                <span>SCI-FI</span>
+                <h3>Into The Unknown</h3>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Forest">
+            <div class="movie-info">
+                <span>THRILLER</span>
+                <h3>Dark Secrets</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED BANNER -->
+<section class="banner reveal" id="movies">
+    <div class="tag">A world of imagination</div>
+    <h2>Stories worth staying in for.</h2>
+    <p>
+        Experience breathtaking visuals, world-class storytelling
+        and entertainment made to inspire.
+    </p>
+    <div>
+        <button class="btn btn-primary" onclick="watchNow()">Explore Now →</button>
+    </div>
+</section>
+
+<!-- SERIES -->
+<section class="section reveal" id="series">
+    <div class="section-header">
+        <h2>Trending Now</h2>
+        <a href="#home">Back to Top ↑</a>
+    </div>
+
+    <div class="movie-grid">
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700" alt="Mountains">
+            <div class="movie-info">
+                <span>DOCUMENTARY</span>
+                <h3>Our Planet</h3>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Forest">
+            <div class="movie-info">
+                <span>DRAMA</span>
+                <h3>Lost In Nature</h3>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700" alt="Mountains">
+            <div class="movie-info">
+                <span>ADVENTURE</span>
+                <h3>Limitless</h3>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=700" alt="Desert">
+            <div class="movie-info">
+                <span>EXCLUSIVE</span>
+                <h3>Beyond Earth</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo"> tv+</div>
+    <p>Experience the stories. Feel the moments.</p>
+    <p>© 2026 Apple TV+ Inspired UI Concept. Not affiliated with Apple Inc.</p>
+</footer>
+
+<script>
+const slides = [
+{
+    title: "THE<br>JOURNEY",
+    tag: "APPLE ORIGINAL FILM",
+    desc: "Every story begins somewhere. Discover extraordinary worlds, unforgettable characters and cinematic experiences.",
+    image: "photo-1485846234645-a62644f84728"
+},
+{
+    title: "INTO<br>THE WILD",
+    tag: "NEW ORIGINAL SERIES",
+    desc: "Beyond the horizon lies a world waiting to be discovered. An unforgettable adventure begins.",
+    image: "photo-1500530855697-b586d89ba3ee"
+},
+{
+    title: "BEYOND<br>SPACE",
+    tag: "EXCLUSIVE SCI-FI",
+    desc: "One universe. Infinite possibilities. Explore a cinematic journey beyond imagination.",
+    image: "photo-1519608487953-e999c86e7455"
+}
+];
+
+let currentSlide = 0;
+
+function changeSlide(index) {
+    currentSlide = index;
+    const slide = slides[index];
+
+    const hero = document.querySelector('.hero');
+    hero.style.backgroundImage =
+        `linear-gradient(90deg,#050505 0%,rgba(0,0,0,.8) 35%,transparent 100%),
+         linear-gradient(0deg,#080808 0%,transparent 45%),
+         url('https://images.unsplash.com/${slide.image}?auto=format&fit=crop&w=2200&q=90')`;
+
+    document.getElementById('heroTitle').innerHTML = slide.title;
+    document.getElementById('heroTag').textContent = slide.tag;
+    document.getElementById('heroDescription').textContent = slide.desc;
+
+    document.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+    });
+}
+
+setInterval(() => {
+    changeSlide((currentSlide + 1) % slides.length);
+}, 6000);
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// BUTTONS
+function watchNow() {
+    alert("Welcome to the Apple TV+ experience!");
+}
+
+function moreInfo() {
+    document.getElementById('originals').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+function subscribeNow() {
+    alert("Explore Apple TV+ subscription plans.");
+}
+
+// MOUSE PARALLAX
+document.addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth - .5) * 8;
+    const y = (e.clientY / window.innerHeight - .5) * 8;
+
+    document.querySelector('.hero-content').style.transform =
+        `translate(${x}px, ${y}px)`;
+});
+</script>
+
+</body>
+</html>
